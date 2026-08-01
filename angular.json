@@ -6,5 +6,92 @@
   },
   "newProjectRoot": "projects",
   "projects": {
+    "custom-ui": {
+      "projectType": "library",
+      "root": "projects/custom-ui",
+      "sourceRoot": "projects/custom-ui/src",
+      "prefix": "ui",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/custom-ui/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/custom-ui/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "projects/custom-ui/tsconfig.spec.json"
+          }
+        }
+      }
+    },
+    "library-tester": {
+      "projectType": "application",
+      "schematics": {},
+      "root": "projects/library-tester",
+      "sourceRoot": "projects/library-tester/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "projects/library-tester/src/main.ts",
+            "tsConfig": "projects/library-tester/tsconfig.app.json",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "projects/library-tester/public"
+              }
+            ],
+            "styles": ["projects/library-tester/src/styles.css"]
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "500kB",
+                  "maximumError": "1MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4kB",
+                  "maximumError": "8kB"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "configurations": {
+            "production": {
+              "buildTarget": "library-tester:build:production"
+            },
+            "development": {
+              "buildTarget": "library-tester:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test"
+        }
+      }
+    }
   }
 }

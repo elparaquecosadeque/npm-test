@@ -3,6 +3,9 @@
 {
   "compileOnSave": false,
   "compilerOptions": {
+    "paths": {
+      "custom-ui": ["./dist/custom-ui"]
+    },
     "noImplicitOverride": true,
     "noPropertyAccessFromIndexSignature": true,
     "noImplicitReturns": true,
@@ -19,5 +22,19 @@
     "strictInjectionParameters": true,
     "strictInputAccessModifiers": true
   },
-  "files": []
+  "files": [],
+  "references": [
+    {
+      "path": "./projects/custom-ui/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/custom-ui/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/library-tester/tsconfig.app.json"
+    },
+    {
+      "path": "./projects/library-tester/tsconfig.spec.json"
+    }
+  ]
 }
