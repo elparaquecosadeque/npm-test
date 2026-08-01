@@ -21,5 +21,5 @@ jobs:
           registry-url: https://registry.npmjs.org
 
       - run: npm ci --ignore-scripts
-      - run: npm run build:lib
+      - run: npm run build-lib
       - run: npm publish ./dist/custom-ui --access public --provenance
